@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Leilão · Simulador de Investimento</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leilão">
+<meta name="theme-color" content="#1F3864">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAC0ElEQVR4nO3d3W0TYRBAUQelD2iAd6iBNqAGaqAG6qAGCqABOoEnv6BI/G08O9fnNJBPM9erlaP1Prx88/7HBSJeTB8AjiRoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNyuP0AY72/evn6SOs8+rth+kjHOah8vJ6If+/QtiJWw4xH6Mwx/VBF5ZwJtvnuTro7cM/q81zXR00/Gpt0JuvIhtsne/aoOEpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJWRt04QnlM9s637VBw1NWB731KnJ2m+e6OujLZffwz2j7PNcHfbnsX8JZFOaY+Smwq61PK08qhHyVC3rav3ygSkFNS9xywJWgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIEfbC/fYmml24eS9DP4E8jFfPxBP1MfhermJ+Hd32T4gpNiqBJETQpgiZF0KQImpTH6QN8+fht+ggc7N2n12N/e/QKLeamyb2OBS3mtqn9jgQt5vswseebBy3m+3LrffuWgxRBkyJoUgRNiqBJETQpNw968t+i3N6t9z1yhRb1fZjY89gth6jbpvY7eg8t6qbJvXrqmxTfcpAiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJqUnxFsTzebmDAJAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAC0ElEQVR4nO3d3W0TYRBAUQelD2iAd6iBNqAGaqAG6qAGCqABOoEnv6BI/G08O9fnNJBPM9erlaP1Prx88/7HBSJeTB8AjiRoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNyuP0AY72/evn6SOs8+rth+kjHOah8vJ6If+/QtiJWw4xH6Mwx/VBF5ZwJtvnuTro7cM/q81zXR00/Gpt0JuvIhtsne/aoOEpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJWRt04QnlM9s637VBw1NWB731KnJ2m+e6OujLZffwz2j7PNcHfbnsX8JZFOaY+Smwq61PK08qhHyVC3rav3ygSkFNS9xywJWgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIEfbC/fYmml24eS9DP4E8jFfPxBP1MfhermJ+Hd32T4gpNiqBJETQpgiZF0KQImpTH6QN8+fht+ggc7N2n12N/e/QKLeamyb2OBS3mtqn9jgQt5vswseebBy3m+3LrffuWgxRBkyJoUgRNiqBJETQpNw968t+i3N6t9z1yhRb1fZjY89gth6jbpvY7eg8t6qbJvXrqmxTfcpAiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJqUnxFsTzebmDAJAAAAAElFTkSuQmCC">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --navy:#1F3864; --navy2:#2E5C8A; --gold:#D4AF37; --bg:#F2F4F8; --card:#FFFFFF;
+  --ink:#16202E; --mut:#6B7787; --line:#E2E7EF; --green:#0F7B4F; --greenbg:#E7F5EE;
+  --red:#B3261E; --redbg:#FDECEA; --amber:#B57E00; --amberbg:#FFF6DF;
+  --tab:72px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); overscroll-behavior-y:none;
+  -webkit-font-smoothing:antialiased; padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom));
+}
+.hdr{
+  position:sticky; top:0; z-index:40; background:var(--navy); color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;
+  box-shadow:0 1px 0 rgba(0,0,0,.08);
+}
+.hdr h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px}
+.hdr .sub{margin-top:2px;font-size:12.5px;color:#B9C6DC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrap{padding:14px 14px 24px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,32,64,.06)}
+.card h2{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--navy2)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .lb{font-size:14px;color:var(--ink);flex:1;min-width:0}
+.row .lb small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3;margin-top:2px}
+.row .vl{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.neg{color:var(--red)}
+input[type=text],input[type=number],select{
+  font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,Arial,sans-serif;
+  border:1px solid var(--line); background:#FBFCFE; color:var(--navy);
+  border-radius:9px; padding:9px 10px; width:130px; text-align:right;
+  -webkit-appearance:none; appearance:none;
+}
+input.wide{width:100%;text-align:left}
+select{text-align:left;width:130px;background-image:none}
+input:focus,select:focus{outline:none;border-color:var(--navy2);background:#fff}
+.seg{display:flex;background:#E7EBF2;border-radius:11px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:9px 4px;font:600 13px/1 inherit;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,32,64,.12)}
+.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;
+  background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(18px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+}
+.tabs button{flex:1;border:0;background:none;padding:9px 2px 7px;color:var(--mut);font:600 10.5px/1.25 inherit}
+.tabs button svg{display:block;margin:0 auto 3px;width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--navy)}
+.scn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.scn .b{background:#fff;border-radius:13px;padding:11px 8px;text-align:center;box-shadow:0 1px 2px rgba(16,32,64,.06);border-top:3px solid var(--navy2)}
+.scn .b.win{border-top-color:var(--gold);background:linear-gradient(180deg,#FFFCF2,#fff)}
+.scn .b .t{font-size:10.5px;font-weight:700;color:var(--mut);letter-spacing:.3px;text-transform:uppercase;line-height:1.25;min-height:26px}
+.scn .b .v{font-size:17px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.scn .b .s{font-size:11.5px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:8px 3px;font-size:12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;font-size:12px;white-space:normal;width:31%;line-height:1.3}
+.tbl thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--mut);font-weight:700;border-bottom:1.5px solid var(--line)}
+.tbl tr.hi td{background:var(--greenbg);font-weight:700;color:var(--green)}
+.tbl tr.tot td{font-weight:700}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+.pill.ok{background:var(--greenbg);color:var(--green)}
+.pill.no{background:var(--redbg);color:var(--red)}
+.pill.wr{background:var(--amberbg);color:var(--amber)}
+.slider{margin:2px 0 8px}
+.slider .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.slider .top b{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.slider .top span{font-size:12.5px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+input[type=range]{-webkit-appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--navy2) var(--p,50%),#DCE2EC var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:27px;border-radius:50%;background:#fff;border:1px solid #C9D2E0;box-shadow:0 2px 6px rgba(16,32,64,.22);margin-top:-11px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:700 15px/1 inherit;background:var(--navy);color:#fff;margin-top:10px}
+.btn.sec{background:#E7EBF2;color:var(--navy)}
+.btn.dgr{background:var(--redbg);color:var(--red)}
+.lst{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,32,64,.06);margin-bottom:12px}
+.lst .it{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.lst .it:last-child{border-bottom:0}
+.lst .it .m{flex:1;min-width:0}
+.lst .it .m b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lst .it .m span{font-size:12px;color:var(--mut)}
+.lst .it .g{font-size:14px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lst .it .x{border:0;background:#F1F3F7;color:var(--mut);border-radius:8px;width:32px;height:32px;font-size:17px;line-height:1}
+.acc{border-bottom:1px solid var(--line)}
+.acc:last-child{border-bottom:0}
+.acc>.h{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;font-size:14.5px;font-weight:600}
+.acc>.h .c{color:var(--mut);font-size:19px;line-height:1;transition:transform .18s}
+.acc.op>.h .c{transform:rotate(45deg)}
+.acc>.bd{display:none;padding-bottom:6px}
+.acc.op>.bd{display:block}
+.note{font-size:11.5px;color:var(--mut);line-height:1.45;margin-top:8px}
+.warn{background:var(--amberbg);color:#7A5600;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:12px}
+.mf{background:var(--greenbg);border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+.mf .k{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--green);font-weight:700}
+.mf .v{font-size:26px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;margin-top:3px}
+.sw{position:relative;width:50px;height:30px;flex:0 0 auto}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;z-index:2}
+.sw i{position:absolute;inset:0;background:#D6DCE6;border-radius:99px;transition:.2s}
+.sw i:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked + i{background:var(--green)}
+.sw input:checked + i:after{transform:translateX(20px)}
+.mo{padding:9px 0;border-bottom:1px solid var(--line)}
+.mo:last-child{border-bottom:0}
+.mo .l1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mo .l1 b{font-size:13.5px;font-weight:700;color:var(--navy)}
+.mo .l1 .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.mo .l2{font-size:11.5px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}
+.pres{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 1px 3px rgba(16,32,64,.08)}
+.pres h3{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.pres .who{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+.pres hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.hide{display:none!important}
+@media print{
+  .tabs,.hdr,.noprint{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{padding:0;max-width:100%}
+  .card,.pres{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1 id="hTit">Simulador de Leilão</h1>
+  <div class="sub" id="hSub">—</div>
+</div>
+
+<div class="wrap" id="app"></div>
+
+<nav class="tabs" id="tabs"></nav>
+<script>
+/* ============================================================================
+   MOTOR DE CÁLCULO — Simulador de Leilão de Imóveis
+   Porte fiel das fórmulas da planilha Simulador_Leilao_3_Cenarios.xlsx
+   ========================================================================== */
+
+const DEFAULTS = {
+  nome: '', endereco: '', cliente: '',
+  arremateA: 380000, arremateB: 380000, arremateC: 380000,
+  venda: 680000, prazo: 12, meta: 0.30,
+  pctLeiloeiro: 0.05, pctConsultoria: 0.06, pctItbi: 0.05,
+  iptuMes: 850, reforma: 15000, outros: 0,
+  entradaB: 0.25, nB: 30, jurosB: 0, sistemaB: 'PRICE',
+  entradaC: 0.05, nC: 240, jurosNominalC: 0.1119, trC: 0.01166,
+  sistemaC: 'SAC', seguroC: 0.000285, taxaAdmC: 25,
+  pctCorretora: 0.06, aliqIR: 0.15,
+  mesArremate: 1, mesLeiloeiro: 1, mesConsultoria: 1, mesItbi: 2,
+  mesReforma: 3, duracaoReforma: 2, mesOutros: 1, mesPrimeiraParcela: 2,
+  cdi: 0.139, pctCdi: 1.10,
+  baseIR: { leiloeiro: true, consultoria: true, itbi: true,
+            iptu: false, reforma: true, outros: false, corretora: true },
+};
+
+const MAXM = 420;
+
+/* --- taxa efetiva mensal do financiamento Caixa: (1+j)*(1+TR) ao ano --- */
+function taxaMensalCaixa(d) {
+  return Math.pow((1 + d.jurosNominalC) * (1 + d.trC), 1 / 12) - 1;
+}
+
+/* --- tabela de amortização: uma linha por mês do contrato --- */
+function tabela(P, n, i, sistema, seguroPct, taxaAdm) {
+  const linhas = [];
+  let saldo = P;
+  const parcelaPrice = n <= 0 ? 0
+    : (i === 0 ? P / n : (P * i) / (1 - Math.pow(1 + i, -n)));
+  for (let m = 1; m <= MAXM; m++) {
+    const ativo = m <= n && P > 0;
+    const juros = ativo ? saldo * i : 0;
+    let amort = 0;
+    if (ativo) {
+      amort = sistema === 'SAC' ? Math.min(saldo, P / n)
+                                : Math.min(saldo, parcelaPrice - juros);
+    }
+    const seg = ativo ? saldo * seguroPct : 0;
+    const adm = ativo ? taxaAdm : 0;
+    const ini = saldo;
+    saldo = Math.max(0, saldo - amort);
+    linhas.push({ mes: m, saldoIni: ini, juros, amort,
+                  parcela: juros + amort, seguro: seg, adm, saldoFim: saldo });
+  }
+  return linhas;
+}
+
+/* --- um cenário completo -------------------------------------------------- */
+function cenario(d, tipo) {
+  const prazo = Math.max(0, Math.round(d.prazo));
+  const arremate = tipo === 'A' ? d.arremateA : tipo === 'B' ? d.arremateB : d.arremateC;
+
+  const leiloeiro = arremate * d.pctLeiloeiro;
+  const consultoria = arremate * d.pctConsultoria;
+  const itbi = arremate * d.pctItbi;
+  const aquisicao = leiloeiro + consultoria + itbi;
+
+  const iptu = d.iptuMes * prazo;
+  const posse = iptu + d.reforma + d.outros;
+
+  let entrada = 0, financiado = 0, n = 0, i = 0, sistema = 'PRICE';
+  let seguroPct = 0, taxaAdm = 0;
+  if (tipo === 'B') {
+    entrada = arremate * d.entradaB; financiado = arremate - entrada;
+    n = Math.round(d.nB); i = d.jurosB; sistema = d.sistemaB;
+  } else if (tipo === 'C') {
+    entrada = arremate * d.entradaC; financiado = arremate - entrada;
+    n = Math.round(d.nC); i = taxaMensalCaixa(d); sistema = d.sistemaC;
+    seguroPct = d.seguroC; taxaAdm = d.taxaAdmC;
+  }
+
+  const tab = tipo === 'A' ? [] : tabela(financiado, n, i, sistema, seguroPct, taxaAdm);
+  const m1 = Math.round(d.mesPrimeiraParcela);
+  const npg = tipo === 'A' ? 0 : Math.max(0, Math.min(prazo - m1 + 1, n));
+
+  let parcelasPagas = 0, jurosPagos = 0, segTaxas = 0;
+  for (let k = 0; k < npg; k++) {
+    parcelasPagas += tab[k].parcela;
+    jurosPagos += tab[k].juros;
+    segTaxas += tab[k].seguro + tab[k].adm;
+  }
+  const saldoDevedor = tipo === 'A' ? 0
+    : (npg <= 0 ? financiado : tab[Math.min(npg, MAXM) - 1].saldoFim);
+
+  const capital = (tipo === 'A' ? arremate : entrada + parcelasPagas + segTaxas)
+                  + aquisicao + posse;
+
+  const comissao = d.venda * d.pctCorretora;
+  const b = d.baseIR;
+  const custoIR = arremate
+    + (b.leiloeiro ? leiloeiro : 0) + (b.consultoria ? consultoria : 0)
+    + (b.itbi ? itbi : 0) + (b.iptu ? iptu : 0)
+    + (b.reforma ? d.reforma : 0) + (b.outros ? d.outros : 0);
+  const alienacao = d.venda - (b.corretora ? comissao : 0);
+  const ganho = Math.max(0, alienacao - custoIR);
+  const ir = ganho * d.aliqIR;
+
+  const lucro = d.venda - comissao - ir - saldoDevedor - capital;
+  const roi = capital > 0 ? lucro / capital : 0;
+  const roiAno = prazo > 0 && 1 + roi > 0 ? Math.pow(1 + roi, 12 / prazo) - 1 : roi;
+
+  return {
+    tipo, arremate, leiloeiro, consultoria, itbi, aquisicao,
+    iptu, reforma: d.reforma, outros: d.outros, posse,
+    entrada, financiado, n, i, sistema, npg,
+    primeiraParcela: tab.length ? tab[0].parcela : 0,
+    ultimaParcela: n > 0 && tab.length ? tab[n - 1].parcela : 0,
+    parcelasPagas, jurosPagos, segTaxas, saldoDevedor, custoFinanceiro: jurosPagos + segTaxas,
+    capital, venda: d.venda, comissao, custoIR, alienacao, ganho, ir,
+    lucro, roi, roiAno,
+    desconto: d.venda > 0 ? 1 - arremate / d.venda : 0,
+    tab,
+  };
+}
+
+/* --- preço de venda que entrega uma rentabilidade-alvo -------------------- */
+function precoMinimo(d, c, meta) {
+  const cm = d.pctCorretora, t = d.aliqIR;
+  const ded = d.baseIR.corretora ? 1 : 0;
+  const base = c.capital * (1 + meta) + c.saldoDevedor;
+  const vSemIR = base / (1 - cm);
+  if (vSemIR * (1 - cm * ded) <= c.custoIR) return vSemIR;
+  const den = (1 - cm) - t * (1 - cm * ded);
+  return den !== 0 ? (base - t * c.custoIR) / den : 0;
+}
+
+/* --- fluxo mensal de desembolso ------------------------------------------ */
+function fluxo(d, c, meses) {
+  const prazo = Math.max(0, Math.round(d.prazo));
+  const m1 = Math.round(d.mesPrimeiraParcela);
+  const linhas = [];
+  for (let m = 1; m <= meses; m++) {
+    const k = m - m1;
+    const dentro = m >= m1 && m <= prazo && k < c.tab.length;
+    const l = {
+      mes: m,
+      arremate: m === Math.round(d.mesArremate) ? (c.tipo === 'A' ? c.arremate : c.entrada) : 0,
+      leiloeiro: m === Math.round(d.mesLeiloeiro) ? c.leiloeiro : 0,
+      consultoria: m === Math.round(d.mesConsultoria) ? c.consultoria : 0,
+      itbi: m === Math.round(d.mesItbi) ? c.itbi : 0,
+      iptu: m <= prazo ? d.iptuMes : 0,
+      reforma: (d.duracaoReforma > 0 && m >= d.mesReforma && m < d.mesReforma + d.duracaoReforma)
+               ? d.reforma / d.duracaoReforma : 0,
+      outros: m === Math.round(d.mesOutros) ? d.outros : 0,
+      parcela: dentro ? c.tab[k].parcela : 0,
+      seguros: dentro ? c.tab[k].seguro + c.tab[k].adm : 0,
+    };
+    l.total = l.arremate + l.leiloeiro + l.consultoria + l.itbi + l.iptu
+            + l.reforma + l.outros + l.parcela + l.seguros;
+    linhas.push(l);
+  }
+  let acc = 0;
+  linhas.forEach(l => { acc += l.total; l.acumulado = acc; });
+  return linhas;
+}
+
+/* --- aplicação do caixa em CDB ------------------------------------------- */
+function aplicacao(d, c, fl) {
+  const prazo = Math.max(0, Math.round(d.prazo));
+  const efetiva = d.cdi * d.pctCdi;
+  const im = Math.pow(1 + efetiva, 1 / 12) - 1;
+  const dias = Math.round(prazo * 30.4);
+  const aliq = dias <= 180 ? 0.225 : dias <= 360 ? 0.20 : dias <= 720 ? 0.175 : 0.15;
+
+  const capitalInicial = fl.reduce((s, l) => s + l.total, 0);
+  let saldo = capitalInicial, bruto = 0;
+  const meses = [];
+  for (const l of fl) {
+    const ini = saldo;
+    const apos = ini - l.total;
+    const rend = l.mes <= prazo ? Math.max(0, apos) * im : 0;
+    saldo = apos + rend;
+    bruto += rend;
+    meses.push({ mes: l.mes, saldoIni: ini, saque: l.total, rendimento: rend, saldoFim: saldo });
+  }
+  const irCdb = bruto * aliq;
+  const liquido = bruto - irCdb;
+  return {
+    taxaAno: efetiva, taxaMes: im, aliquotaIR: aliq,
+    capitalInicial, saldoApos1Mes: meses.length ? meses[0].saldoFim : 0,
+    bruto, irCdb, liquido, saldoFinal: saldo, meses,
+    ganhoTotal: c.lucro + liquido,
+    rentabilidadeTotal: capitalInicial > 0 ? (c.lucro + liquido) / capitalInicial : 0,
+  };
+}
+
+/* --- pacote completo ------------------------------------------------------ */
+function calcular(dados) {
+  const d = Object.assign({}, DEFAULTS, dados);
+  d.baseIR = Object.assign({}, DEFAULTS.baseIR, dados && dados.baseIR);
+  const mesesFluxo = Math.max(12, Math.min(MAXM, Math.round(d.prazo) + 1));
+  const out = { dados: d, cenarios: {} };
+  for (const t of ['A', 'B', 'C']) {
+    const c = cenario(d, t);
+    c.fluxo = fluxo(d, c, mesesFluxo);
+    c.cdb = aplicacao(d, c, c.fluxo);
+    c.precoMeta = precoMinimo(d, c, d.meta);
+    c.precoEquilibrio = precoMinimo(d, c, 0);
+    c.lucroNaMeta = d.meta * c.capital;
+    c.margemMeta = d.venda > 0 ? 1 - c.precoMeta / d.venda : 0;
+    c.atingeMeta = d.venda >= c.precoMeta;
+    out.cenarios[t] = c;
+  }
+  return out;
+}
+
+/* --- lucro em outros prazos (tabela de sensibilidade) --------------------- */
+function porPrazo(dados, prazos) {
+  return prazos.map(p => {
+    const r = calcular(Object.assign({}, dados, { prazo: p }));
+    return {
+      prazo: p,
+      A: { lucro: r.cenarios.A.lucro, roi: r.cenarios.A.roi },
+      B: { lucro: r.cenarios.B.lucro, roi: r.cenarios.B.roi },
+      C: { lucro: r.cenarios.C.lucro, roi: r.cenarios.C.roi },
+    };
+  });
+}
+
+/* ===================== estado e persistência ===================== */
+const KEY = 'leilao.simulador.v1';
+let mem = null;
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {}
+  return mem || { itens: [], atual: null };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; }
+}
+let S = load();
+let TELA = S.itens.length ? 'result' : 'imoveis';
+let FCEN = 'C';
+
+function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function atual() { return S.itens.find(i => i.id === S.atual) || null; }
+function D() { const a = atual(); return a ? a.dados : DEFAULTS; }
+
+function novoImovel(base) {
+  const it = { id: uid(), criado: Date.now(),
+               dados: JSON.parse(JSON.stringify(base || DEFAULTS)) };
+  if (!base) it.dados.nome = 'Novo imóvel';
+  S.itens.unshift(it); S.atual = it.id; save(); return it;
+}
+
+/* ===================== formatação ===================== */
+const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = x => (x < 0 ? '−' : '') + 'R$ ' + nf0.format(Math.abs(Math.round(x || 0)));
+const money2 = x => (x < 0 ? '−' : '') + 'R$ ' + nf2.format(Math.abs(x || 0));
+const pct = (x, d) => ((x || 0) * 100).toFixed(d === undefined ? 1 : d).replace('.', ',') + '%';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+function pnum(s) {
+  s = String(s).replace(/[^\d,.\-]/g, '');
+  if (s.indexOf(',') > -1) s = s.replace(/\./g, '').replace(',', '.');
+  const v = parseFloat(s);
+  return isNaN(v) ? 0 : v;
+}
+const hoje = () => new Date().toLocaleDateString('pt-BR');
+
+/* ===================== campos ===================== */
+function inp(k, t, sub, label) {
+  const d = D(); let v = d[k];
+  let disp;
+  if (t === 'pct') disp = String(+(v * 100).toFixed(4)).replace('.', ',');
+  else if (t === 'int') disp = String(Math.round(v));
+  else if (t === 'txt') disp = v || '';
+  else disp = nf0.format(v || 0);
+  const cls = t === 'txt' ? 'wide' : '';
+  const suf = t === 'pct' ? ' %' : '';
+  return `<div class="row"><div class="lb">${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+    <div><input class="${cls}" type="text" inputmode="${t === 'txt' ? 'text' : 'decimal'}"
+      data-k="${k}" data-t="${t}" value="${esc(disp)}">${suf}</div></div>`;
+}
+function sel(k, opts, label, sub) {
+  const v = D()[k];
+  return `<div class="row"><div class="lb">${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+    <select data-k="${k}" data-t="txt">${opts.map(o =>
+      `<option value="${o}" ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></div>`;
+}
+function sw(k, label, sub) {
+  const v = D().baseIR[k];
+  return `<div class="row"><div class="lb">${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+    <label class="sw"><input type="checkbox" data-k="baseIR.${k}" data-t="bool" ${v ? 'checked' : ''}><i></i></label></div>`;
+}
+function acc(id, titulo, corpo) {
+  const op = (S.abertos || {})[id] ? ' op' : '';
+  return `<div class="acc${op}" data-acc="${id}"><div class="h">${esc(titulo)}<span class="c">+</span></div>
+    <div class="bd">${corpo}</div></div>`;
+}
+
+/* ===================== cenários ===================== */
+const NOMES = {
+  A: () => 'À vista',
+  B: () => `Extraj. ${pct(D().entradaB, 0)}+${Math.round(D().nB)}x`,
+  C: () => `Caixa ${pct(D().entradaC, 0)}+${Math.round(D().nC)}x`,
+};
+const CURTO = { A: 'À VISTA', B: 'EXTRAJUDICIAL', C: 'CAIXA' };
+function melhor(R, campo) {
+  let b = 'A', v = -Infinity;
+  for (const t of ['A', 'B', 'C']) {
+    const x = campo === 'roi' ? R.cenarios[t].roi : R.cenarios[t].cdb.ganhoTotal;
+    if (x > v) { v = x; b = t; }
+  }
+  return b;
+}
+
+/* ===================== telas ===================== */
+function telaImoveis() {
+  const lista = S.itens.length ? S.itens.map(it => {
+    const r = calcular(it.dados);
+    const b = melhor(r, 'roi');
+    return `<div class="it" data-open="${it.id}">
+      <div class="m"><b>${esc(it.dados.nome || 'Sem nome')}</b>
+        <span>${esc(it.dados.endereco || 'sem endereço')} · ${Math.round(it.dados.prazo)} meses</span></div>
+      <div class="g">${money(r.cenarios[b].lucro)}<br>
+        <span style="font-size:11px;color:var(--mut);font-weight:600">${CURTO[b]} · ${pct(r.cenarios[b].roi)}</span></div>
+      <button class="x" data-del="${it.id}">×</button></div>`;
+  }).join('') : `<div class="it"><div class="m"><b>Nenhum imóvel salvo</b>
+      <span>Toque em “Novo imóvel” para começar</span></div></div>`;
+  return `<div class="lst">${lista}</div>
+    <button class="btn" data-act="novo">+ Novo imóvel</button>
+    ${atual() ? '<button class="btn sec" data-act="dup">Duplicar o imóvel aberto</button>' : ''}
+    <div class="card" style="margin-top:14px"><h2>Como usar</h2>
+      <div class="note">Cada imóvel guarda a simulação completa no próprio aparelho e funciona sem internet.
+      A aba <b>Dados</b> tem todos os parâmetros; <b>Resultado</b> compara os três cenários;
+      <b>Fluxo</b> mostra o desembolso mês a mês; <b>Cliente</b> é a tela limpa para apresentar.</div></div>`;
+}
+
+function telaDados() {
+  const d = D();
+  if (!atual()) return `<div class="card"><div class="note">Crie um imóvel na aba Imóveis para começar.</div></div>`;
+  return `<div class="card">
+  ${acc('id', '1 · Identificação',
+    inp('nome', 'txt', '', 'Nome do imóvel') + inp('endereco', 'txt', '', 'Endereço') + inp('cliente', 'txt', '', 'Cliente'))}
+  ${acc('vl', '2 · Valores do arremate',
+    inp('arremateA', 'num', 'Lance pago integralmente no ato', 'A · À vista') +
+    inp('arremateB', 'num', 'Lance no leilão extrajudicial', 'B · A prazo') +
+    inp('arremateC', 'num', 'Lance em venda online / leilão SFI da Caixa', 'C · Caixa') +
+    inp('venda', 'num', 'Use avaliação de mercado, não o desejado', 'Valor estimado de venda'))}
+  ${acc('ct', '3 · Custos sobre o arremate',
+    inp('pctLeiloeiro', 'pct', '5% é o padrão, inclusive na Caixa', 'Comissão do leiloeiro') +
+    inp('pctConsultoria', 'pct', 'Zere se não houver assessoria', 'Consultoria / assessoria') +
+    inp('pctItbi', 'pct', 'Varia por município', 'ITBI + Registro + Escritura'))}
+  ${acc('po', '4 · Posse e obra',
+    inp('iptuMes', 'num', 'Valor mensal, multiplicado pelo prazo', 'IPTU + Condomínio por mês') +
+    inp('reforma', 'num', 'Total previsto de obra', 'Reforma / benfeitorias') +
+    inp('outros', 'num', 'Desocupação, advogado, mudança', 'Outros custos'))}
+  ${acc('cb', '5 · Cenário B · Extrajudicial',
+    inp('entradaB', 'pct', '', 'Entrada') + inp('nB', 'int', '', 'Número de parcelas') +
+    inp('jurosB', 'pct', '0% = sem juros. Se houver IGPM/IPCA, informe a média mensal', 'Juros ao mês') +
+    sel('sistemaB', ['PRICE', 'SAC'], 'Sistema', 'PRICE = parcela fixa · SAC = decrescente'))}
+  ${acc('cc', '6 · Cenário C · Caixa',
+    inp('entradaC', 'pct', 'Vendas da própria Caixa aceitam 5%', 'Entrada') +
+    inp('nC', 'int', 'A Caixa admite até 420 meses', 'Número de parcelas') +
+    inp('jurosNominalC', 'pct', 'Caixa SBPE 2026: 11,19% com relacionamento', 'Juros nominais ao ano') +
+    inp('trC', 'pct', 'Corrige o saldo devedor. Referência 2026: 1,166%', 'TR ao ano') +
+    sel('sistemaC', ['SAC', 'PRICE'], 'Sistema', 'A Caixa usa SAC por padrão') +
+    inp('seguroC', 'pct', 'MIP varia com a idade + DFI de 0,006%', 'Seguros MIP+DFI ao mês') +
+    inp('taxaAdmC', 'num', 'Tarifa mensal do contrato', 'Taxa de administração') +
+    `<div class="note">Taxa efetiva resultante: <b>${pct(taxaMensalCaixa(d), 4)} ao mês</b></div>`)}
+  ${acc('vi', '7 · Venda e impostos',
+    inp('pctCorretora', 'pct', '', 'Comissão da corretora na venda') +
+    inp('aliqIR', 'pct', '15% para ganhos até R$ 5 milhões', 'IR sobre ganho de capital'))}
+  ${acc('bi', '8 · Base do imposto',
+    `<div class="note" style="margin:0 0 6px">Ligado = o custo entra no custo de aquisição e reduz o imposto.</div>` +
+    sw('leiloeiro', 'Comissão do leiloeiro') + sw('consultoria', 'Consultoria', 'Só com nota fiscal da aquisição') +
+    sw('itbi', 'ITBI + Registro + Escritura') + sw('iptu', 'IPTU + Condomínio', 'Despesa corrente: normalmente não entra') +
+    sw('reforma', 'Reforma / benfeitorias') + sw('outros', 'Outros custos') +
+    sw('corretora', 'Deduzir corretagem da venda'))}
+  ${acc('cr', '9 · Cronograma de desembolso',
+    inp('mesArremate', 'int', '', 'Mês do arremate / entrada') +
+    inp('mesLeiloeiro', 'int', '', 'Mês da comissão do leiloeiro') +
+    inp('mesConsultoria', 'int', '', 'Mês da consultoria') +
+    inp('mesItbi', 'int', 'Depois da carta de arrematação', 'Mês do ITBI e cartório') +
+    inp('mesReforma', 'int', '', 'Mês de início da reforma') +
+    inp('duracaoReforma', 'int', 'A obra é dividida em partes iguais', 'Duração da reforma') +
+    inp('mesOutros', 'int', '', 'Mês dos outros custos') +
+    inp('mesPrimeiraParcela', 'int', 'Normalmente 30 dias após o contrato', 'Mês da 1ª parcela'))}
+  ${acc('cd', '10 · Aplicação em CDB',
+    inp('cdi', 'pct', 'CDI em agosto/2026: 13,90% (Selic 14,00%)', 'CDI ao ano') +
+    inp('pctCdi', 'pct', '110% é o padrão de CDB com liquidez diária', 'Rendimento do CDB (% do CDI)') +
+    `<div class="note">Rende <b>${pct(d.cdi * d.pctCdi, 2)} ao ano</b>. O capital inicial de cada cenário é o
+      próprio total que ele consome — não se digita.</div>`)}
+  </div>
+  <button class="btn dgr" data-act="reset">Restaurar os valores padrão</button>`;
+}
+
+function telaResult() {
+  if (!atual()) return `<div class="card"><div class="note">Crie um imóvel na aba Imóveis.</div></div>`;
+  const d = D();
+  return `
+  <div class="card">
+    <div class="slider">
+      <div class="top"><span>Prazo até a venda</span><b id="lbPrazo">${Math.round(d.prazo)} meses</b></div>
+      <input type="range" id="rgPrazo" min="1" max="60" step="1" value="${Math.round(d.prazo)}">
+    </div>
+    <div class="slider">
+      <div class="top"><span>Rentabilidade mínima</span><b id="lbMeta">${pct(d.meta)}</b></div>
+      <input type="range" id="rgMeta" min="0" max="150" step="5" value="${Math.round(d.meta * 100)}">
+    </div>
+  </div>
+  <div id="resBody">${resBody()}</div>`;
+}
+
+function resBody() {
+  const d = D(), R = calcular(d), C = R.cenarios;
+  const bRoi = melhor(R, 'roi'), bTot = melhor(R, 'tot');
+  const av = ['A', 'B', 'C'].filter(t => d.venda < C[t].precoEquilibrio);
+  const linha = (lb, fn, cls) => `<tr class="${cls || ''}"><td>${lb}</td>` +
+    ['A', 'B', 'C'].map(t => `<td>${fn(C[t])}</td>`).join('') + '</tr>';
+  const cab = `<thead><tr><th></th>${['A', 'B', 'C'].map(t =>
+    `<th>${CURTO[t]}</th>`).join('')}</tr></thead>`;
+
+  const prazos = porPrazo(d, [6, 12, 18, 24, 36]);
+
+  return `
+  ${av.length ? `<div class="warn"><b>Atenção:</b> no valor de venda estimado
+    (${money(d.venda)}) ${av.length === 1 ? 'o cenário' : 'os cenários'}
+    <b>${av.map(t => CURTO[t]).join(', ')}</b> ${av.length === 1 ? 'dá' : 'dão'} prejuízo.</div>` : ''}
+
+  <div class="scn">${['A', 'B', 'C'].map(t => `
+    <div class="b ${t === bRoi ? 'win' : ''}">
+      <div class="t">${esc(NOMES[t]())}</div>
+      <div class="v">${pct(C[t].roi)}</div>
+      <div class="s">${money(C[t].lucro)}</div>
+    </div>`).join('')}</div>
+
+  <div class="card"><h2>Capital e resultado</h2>
+    <table class="tbl">${cab}<tbody>
+      ${linha('Arremate', c => money(c.arremate))}
+      ${linha('Custos de aquisição', c => money(c.aquisicao))}
+      ${linha('Posse e reforma', c => money(c.posse))}
+      ${linha('Entrada', c => money(c.entrada))}
+      ${linha('Parcelas pagas', c => money(c.parcelasPagas))}
+      ${linha('Seguros e taxas', c => money(c.segTaxas))}
+      ${linha('Capital investido', c => money(c.capital), 'tot')}
+      ${linha('Venda estimada', c => money(c.venda))}
+      ${linha('Corretagem', c => `<span class="neg">${money(-c.comissao)}</span>`)}
+      ${linha('IR sobre o ganho', c => `<span class="neg">${money(-c.ir)}</span>`)}
+      ${linha('Saldo devedor', c => `<span class="neg">${money(-c.saldoDevedor)}</span>`)}
+      ${linha('Lucro líquido', c => money(c.lucro), 'hi')}
+      ${linha('Rentabilidade', c => pct(c.roi), 'hi')}
+      ${linha('Equivalente ao ano', c => pct(c.roiAno))}
+    </tbody></table>
+  </div>
+
+  <div class="card"><h2>Condições do financiamento</h2>
+    <table class="tbl">${cab}<tbody>
+      ${linha('1ª parcela', c => c.primeiraParcela ? money2(c.primeiraParcela) : '—')}
+      ${linha('Última parcela', c => c.ultimaParcela ? money2(c.ultimaParcela) : '—')}
+      ${linha('Juros pagos', c => c.jurosPagos ? money(c.jurosPagos) : '—')}
+      ${linha('Custo financeiro', c => c.custoFinanceiro ? money(c.custoFinanceiro) : '—')}
+      ${linha('Desconto do arremate', c => pct(c.desconto))}
+      ${linha('Venda sem prejuízo', c => money(c.precoEquilibrio))}
+    </tbody></table>
+  </div>
+
+  <div class="card"><h2>Preço mínimo para ${pct(d.meta)}</h2>
+    <table class="tbl">${cab}<tbody>
+      ${linha('Preço mínimo de venda', c => money(c.precoMeta), 'hi')}
+      ${linha('Margem até a estimativa', c => pct(c.margemMeta))}
+      ${linha('Lucro nesse preço', c => money(c.lucroNaMeta))}
+      ${linha('Atinge a meta?', c => `<span class="pill ${c.atingeMeta ? 'ok' : 'no'}">${c.atingeMeta ? 'SIM' : 'NÃO'}</span>`)}
+    </tbody></table>
+    <div class="note">A margem diz quanto o preço pode cair a partir da estimativa antes de a meta deixar de ser atingida.</div>
+  </div>
+
+  <div class="card"><h2>Caixa aplicado em CDB</h2>
+    <table class="tbl">${cab}<tbody>
+      ${linha('Capital necessário', c => money(c.cdb.capitalInicial))}
+      ${linha('Rendimento líquido', c => money(c.cdb.liquido))}
+      ${linha('Lucro do imóvel', c => money(c.lucro))}
+      ${linha('Ganho total', c => money(c.cdb.ganhoTotal), 'hi')}
+      ${linha('Rentabilidade total', c => pct(c.cdb.rentabilidadeTotal), 'hi')}
+    </tbody></table>
+    <div class="note">Cada cenário parte com o capital que ele mesmo consome; o que ainda não foi pago rende em CDB a
+      ${pct(d.pctCdi, 0)} do CDI (${pct(C.A.cdb.taxaAno, 2)} ao ano), com IR de ${pct(C.A.cdb.aliquotaIR)} no resgate.
+      Melhor ganho total: <b>${CURTO[bTot]}</b>.</div>
+  </div>
+
+  <div class="card"><h2>Lucro conforme o prazo</h2>
+    <table class="tbl"><thead><tr><th>Prazo</th>${['A', 'B', 'C'].map(t =>
+      `<th>${CURTO[t]}</th>`).join('')}</tr></thead><tbody>
+      ${prazos.map(p => `<tr class="${p.prazo === Math.round(d.prazo) ? 'hi' : ''}">
+        <td>${p.prazo} meses</td>${['A', 'B', 'C'].map(t =>
+          `<td>${money(p[t].lucro)}<br><span style="font-size:11px;color:var(--mut)">${pct(p[t].roi)}</span></td>`).join('')}</tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function telaFluxo() {
+  if (!atual()) return `<div class="card"><div class="note">Crie um imóvel na aba Imóveis.</div></div>`;
+  const d = D(), R = calcular(d), c = R.cenarios[FCEN];
+  const it = (lb, v) => v > 0.5 ? `${lb} ${money(v)}` : '';
+  const det = l => [it('arremate', l.arremate), it('leiloeiro', l.leiloeiro), it('consultoria', l.consultoria),
+                    it('ITBI', l.itbi), it('IPTU', l.iptu), it('reforma', l.reforma), it('outros', l.outros),
+                    it('parcela', l.parcela), it('seguros', l.seguros)].filter(Boolean).join(' · ') || 'sem desembolso';
+  const visiveis = c.fluxo.filter(l => l.mes <= Math.max(Math.round(d.prazo), 1));
+  return `
+  <div class="seg">${['A', 'B', 'C'].map(t =>
+    `<button data-cen="${t}" class="${t === FCEN ? 'on' : ''}">${esc(NOMES[t]())}</button>`).join('')}</div>
+
+  <div class="mf"><div class="k">Capital total do cenário</div><div class="v">${money(c.capital)}</div></div>
+
+  <div class="card"><h2>Desembolso mês a mês</h2>
+    ${visiveis.map(l => `<div class="mo">
+      <div class="l1"><b>Mês ${l.mes}</b><span class="v">${money(l.total)}</span></div>
+      <div class="l2">${det(l)}</div>
+      <div class="l2">acumulado ${money(l.acumulado)}</div>
+    </div>`).join('')}
+  </div>
+
+  <div class="card"><h2>Aplicação em CDB</h2>
+    <table class="tbl"><thead><tr><th>Mês</th><th>Saldo inicial</th><th>Saque</th><th>Rende</th><th>Saldo final</th></tr></thead>
+    <tbody>${c.cdb.meses.filter(m => m.mes <= Math.max(Math.round(d.prazo), 1)).map(m =>
+      `<tr><td>${m.mes}</td><td>${money(m.saldoIni)}</td>
+       <td><span class="neg">${money(-m.saque)}</span></td>
+       <td>${money(m.rendimento)}</td><td>${money(m.saldoFim)}</td></tr>`).join('')}
+    <tr class="hi"><td>Total</td><td></td><td>${money(-c.cdb.capitalInicial)}</td>
+      <td>${money(c.cdb.bruto)}</td><td>${money(c.cdb.saldoFinal)}</td></tr>
+    </tbody></table>
+    <div class="note">Rendimento bruto ${money(c.cdb.bruto)} · IR ${pct(c.cdb.aliquotaIR)}
+      (${money(c.cdb.irCdb)}) · <b>líquido ${money(c.cdb.liquido)}</b>.</div>
+  </div>`;
+}
+
+function telaCliente() {
+  if (!atual()) return `<div class="card"><div class="note">Crie um imóvel na aba Imóveis.</div></div>`;
+  const d = D(), R = calcular(d), C = R.cenarios, b = melhor(R, 'roi');
+  const linha = (lb, fn, cls) => `<tr class="${cls || ''}"><td>${lb}</td>` +
+    ['A', 'B', 'C'].map(t => `<td>${fn(C[t])}</td>`).join('') + '</tr>';
+  return `<div class="pres">
+    <h3>Análise de Investimento</h3>
+    <div class="who"><b>${esc(d.nome || 'Imóvel')}</b>${d.endereco ? '<br>' + esc(d.endereco) : ''}<br>
+      ${d.cliente ? 'Preparado para ' + esc(d.cliente) + ' · ' : ''}${hoje()}<br>
+      Prazo de ${Math.round(d.prazo)} meses entre o arremate e a revenda</div>
+    <hr>
+    <table class="tbl"><thead><tr><th></th>${['A', 'B', 'C'].map(t =>
+      `<th>${CURTO[t]}</th>`).join('')}</tr></thead><tbody>
+      ${linha('Arremate', c => money(c.arremate))}
+      ${linha('Custos e reforma', c => money(c.aquisicao + c.posse))}
+      ${linha('Capital investido', c => money(c.capital), 'tot')}
+      ${linha('Venda estimada', c => money(c.venda))}
+      ${linha('Lucro líquido', c => money(c.lucro), 'hi')}
+      ${linha('Rentabilidade', c => pct(c.roi), 'hi')}
+      ${linha('Ganho com CDB', c => money(c.cdb.ganhoTotal))}
+      ${linha('Venda sem prejuízo', c => money(c.precoEquilibrio))}
+      ${linha(`Mínimo para ${pct(d.meta)}`, c => money(c.precoMeta))}
+    </tbody></table>
+    <hr>
+    <div class="mf"><div class="k">Melhor rentabilidade · ${CURTO[b]}</div>
+      <div class="v">${pct(C[b].roi)}</div>
+      <div style="font-size:12.5px;color:var(--green);font-weight:600">lucro de ${money(C[b].lucro)}
+        sobre ${money(C[b].capital)} investidos</div></div>
+    <div class="note">
+      Custos sobre o arremate: leiloeiro ${pct(d.pctLeiloeiro)}, consultoria ${pct(d.pctConsultoria)},
+      ITBI e cartório ${pct(d.pctItbi)}. Venda com corretagem de ${pct(d.pctCorretora)} e IR de
+      ${pct(d.aliqIR)} sobre o ganho de capital.<br>
+      Posse: IPTU e condomínio de ${money(d.iptuMes)} por mês, mais ${money(d.reforma)} de reforma.<br>
+      Cenário B: entrada de ${pct(d.entradaB, 0)} e ${Math.round(d.nB)} parcelas pelo sistema ${d.sistemaB},
+      a ${pct(d.jurosB, 2)} ao mês.<br>
+      Cenário C: Caixa SBPE, entrada de ${pct(d.entradaC, 0)} e ${Math.round(d.nC)} parcelas pelo sistema
+      ${d.sistemaC}, a ${pct(d.jurosNominalC, 2)} ao ano mais TR de ${pct(d.trC, 3)} ao ano.<br>
+      A entrada de 5% da Caixa aplica-se a imóveis da própria Caixa (venda online, licitação aberta e leilão SFI).
+      Leilão judicial de terceiros não é financiável.<br>
+      Valores estimados, sujeitos a confirmação de matrícula, débitos, ocupação do imóvel, aprovação de crédito
+      e condições de mercado na data da venda.
+    </div>
+  </div>
+  <button class="btn noprint" data-act="share">Compartilhar resumo</button>
+  <button class="btn sec noprint" data-act="print">Salvar em PDF / imprimir</button>`;
+}
+
+/* ===================== navegação e render ===================== */
+const TABS = [
+  ['imoveis', 'Imóveis', '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>'],
+  ['dados', 'Dados', '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>'],
+  ['result', 'Resultado', '<path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'],
+  ['fluxo', 'Fluxo', '<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/>'],
+  ['cliente', 'Cliente', '<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>'],
+];
+
+function render() {
+  const d = D(), a = atual();
+  document.getElementById('hTit').textContent =
+    a ? (d.nome || 'Sem nome') : 'Simulador de Leilão';
+  document.getElementById('hSub').textContent = a
+    ? `${d.endereco || 'sem endereço'} · ${Math.round(d.prazo)} meses`
+    : 'Arremate de imóveis · 3 cenários';
+  document.getElementById('app').innerHTML =
+    TELA === 'imoveis' ? telaImoveis() :
+    TELA === 'dados' ? telaDados() :
+    TELA === 'result' ? telaResult() :
+    TELA === 'fluxo' ? telaFluxo() : telaCliente();
+  document.getElementById('tabs').innerHTML = TABS.map(([k, n, p]) =>
+    `<button data-tab="${k}" class="${k === TELA ? 'on' : ''}">
+      <svg viewBox="0 0 24 24">${p}</svg>${n}</button>`).join('');
+  document.querySelectorAll('input[type=range]').forEach(setRange);
+  window.scrollTo(0, 0);
+}
+function setRange(r) {
+  const p = ((r.value - r.min) / (r.max - r.min)) * 100;
+  r.style.setProperty('--p', p + '%');
+}
+
+/* ===================== eventos ===================== */
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  const tab = t.closest('[data-tab]');
+  if (tab) { TELA = tab.dataset.tab; render(); return; }
+  const cen = t.closest('[data-cen]');
+  if (cen) { FCEN = cen.dataset.cen; render(); return; }
+  const del = t.closest('[data-del]');
+  if (del) {
+    ev.stopPropagation();
+    const id = del.dataset.del;
+    const it = S.itens.find(i => i.id === id);
+    if (confirm(`Apagar “${(it && it.dados.nome) || 'este imóvel'}”?`)) {
+      S.itens = S.itens.filter(i => i.id !== id);
+      if (S.atual === id) S.atual = S.itens.length ? S.itens[0].id : null;
+      save(); render();
+    }
+    return;
+  }
+  const op = t.closest('[data-open]');
+  if (op) { S.atual = op.dataset.open; save(); TELA = 'result'; render(); return; }
+  const ac = t.closest('[data-acc]');
+  if (ac && t.closest('.h')) {
+    S.abertos = S.abertos || {};
+    S.abertos[ac.dataset.acc] = !S.abertos[ac.dataset.acc];
+    ac.classList.toggle('op'); save(); return;
+  }
+  const b = t.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'novo') { novoImovel(null); TELA = 'dados'; S.abertos = { id: true }; save(); render(); }
+  if (act === 'dup') {
+    const a = atual(); if (!a) return;
+    const n = novoImovel(a.dados); n.dados.nome = (a.dados.nome || 'Imóvel') + ' (cópia)';
+    save(); TELA = 'dados'; render();
+  }
+  if (act === 'reset') {
+    if (confirm('Restaurar todos os valores padrão deste imóvel?')) {
+      const a = atual(); if (!a) return;
+      const nome = a.dados.nome, end = a.dados.endereco, cli = a.dados.cliente;
+      a.dados = JSON.parse(JSON.stringify(DEFAULTS));
+      a.dados.nome = nome; a.dados.endereco = end; a.dados.cliente = cli;
+      save(); render();
+    }
+  }
+  if (act === 'print') window.print();
+  if (act === 'share') {
+    const d = D(), R = calcular(d), C = R.cenarios, bb = melhor(R, 'roi');
+    const txt = `${d.nome || 'Imóvel'} — ${d.endereco || ''}
+Venda estimada ${money(d.venda)} em ${Math.round(d.prazo)} meses.
+
+À VISTA: lucro ${money(C.A.lucro)} (${pct(C.A.roi)}) sobre ${money(C.A.capital)}
+EXTRAJUDICIAL: lucro ${money(C.B.lucro)} (${pct(C.B.roi)}) sobre ${money(C.B.capital)}
+CAIXA: lucro ${money(C.C.lucro)} (${pct(C.C.roi)}) sobre ${money(C.C.capital)}
+
+Melhor rentabilidade: ${CURTO[bb]}.
+Venda sem prejuízo a partir de ${money(C[bb].precoEquilibrio)}.`;
+    if (navigator.share) navigator.share({ title: d.nome || 'Análise de investimento', text: txt })
+      .catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt)
+      .then(() => alert('Resumo copiado.')).catch(() => {});
+  }
+});
+
+document.addEventListener('change', ev => {
+  const el = ev.target.closest('[data-k]');
+  if (!el) return;
+  const a = atual(); if (!a) return;
+  const k = el.dataset.k, tp = el.dataset.t;
+  if (tp === 'bool') { a.dados.baseIR[k.split('.')[1]] = el.checked; }
+  else if (tp === 'txt') { a.dados[k] = el.value; }
+  else if (tp === 'pct') { a.dados[k] = pnum(el.value) / 100; }
+  else if (tp === 'int') { a.dados[k] = Math.max(0, Math.round(pnum(el.value))); }
+  else { a.dados[k] = pnum(el.value); }
+  save(); render();
+});
+
+document.addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.id !== 'rgPrazo' && el.id !== 'rgMeta') return;
+  const a = atual(); if (!a) return;
+  setRange(el);
+  if (el.id === 'rgPrazo') {
+    a.dados.prazo = +el.value;
+    document.getElementById('lbPrazo').textContent = el.value + ' meses';
+    document.getElementById('hSub').textContent =
+      `${a.dados.endereco || 'sem endereço'} · ${el.value} meses`;
+  } else {
+    a.dados.meta = +el.value / 100;
+    document.getElementById('lbMeta').textContent = pct(a.dados.meta);
+  }
+  document.getElementById('resBody').innerHTML = resBody();
+  clearTimeout(window.__sv); window.__sv = setTimeout(save, 400);
+});
+
+if (!S.itens.length) { novoImovel(null); S.itens[0].dados.nome = 'Exemplo'; TELA = 'result'; save(); }
+if (!atual() && S.itens.length) { S.atual = S.itens[0].id; save(); }
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+</script>
+</body>
+</html>
